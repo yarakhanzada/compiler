@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='UTF-8'>
+<link rel='stylesheet' href='styles.css'>
+<title>Generated App</title>
+</head>
+<body>
+<h1>Generated Angular → HTML/JS/CSS</h1>
+        <div class="tabs">
+        </div>
+        <button onclick="navigateTo('list')" data-active-condition="activeTab === 'list'">
+            Product List
+        </button>
+        <button onclick="navigateTo('details')" data-active-condition="activeTab === 'details'">
+            Product Details
+        </button>
+        <button onclick="navigateTo('add')" data-active-condition="activeTab === 'add'">
+            Add Product
+        </button>
+        </div>
+        <divclass="tab-content">
+        <div data-if="activeTab === 'list'"class="left-section"> style="display:none;">
+        <h2>
+        ProductList
+        </h2>
+        <ul class="product-list">
+        <li data-for="let product of state.products">
+        </li>
+        <divclass="image-container">
+        <img data-src="product.image" data-alt="product.name" />
+        <p class="product-name">
+        {{product.name}}
+        </p>
+        </div>
+        </li>
+        </ul>
+        </div>
+        <div data-if="activeTab === 'details'"class="right-section"> style="display:none;">
+        <h2>
+        ProductDetails
+        </h2>
+        <div data-if="selectedProduct; else noProduct"class="details-container"> style="display:none;">
+        <divclass="details-image-container">
+        <p class="details-product-name">
+        {{selectedProduct.name}}
+        </p>
+        <img data-src="selectedProduct.image" data-alt="selectedProduct.name" />
+        </div>
+        <ul class="details-text">
+        <li data-for="let detail of selectedProduct.details">
+        </li>
+        {{detail}}
+        </li>
+        </ul>
+        <button(click)="editProduct(selectedProduct)">
+        Edit
+        </button>
+        <button(click)="deleteProduct(selectedProduct.id)">
+        Delete
+        </button>
+        </div>
+        <ng-template#noProduct>
+        <p class="no-product-text">
+        Selectaproducttoviewdetails
+        </p>
+        </ng-template>
+        </div>
+        <div data-if="activeTab === 'add'"class="right-section"> style="display:none;">
+        <h2>
+        {{editingProductId?'Edit Product':'Add New Product'}}
+        </h2>
+        &lt;
+        <form onsubmit="addProduct()"#productForm="ngForm">
+        <input type="text"placeholder="Name"id="newproduct-name-input" data-model="newProduct.name"name="name"required/>
+        <input type="text"placeholder="Image URL"id="newproduct-image-input" data-model="newProduct.image"name="image"required/>
+        <textarea placeholder="Details (comma separated)"id="detailsinput-input" data-model="detailsInput"name="details"required>
+        </textarea>
+        <button type="submit">
+        {{editingProductId?'Update':'Add Product'}}
+        </button>
+        </form>
+        </div>
+<script src='page1.js'></script>
+</body>
+</html>
